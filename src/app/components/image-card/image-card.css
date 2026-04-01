@@ -1,0 +1,77 @@
+.card {
+  background-color: #fdfaf6; /* Pastel flat background */
+  border: 1px solid #dcdacd;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.2s ease-in-out;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: #c9c5bd;
+}
+
+.image-container {
+  width: 100%;
+  height: 200px;
+  background-color: #f1ebd9;
+  border-bottom: 2px solid #ffb347; /* Subtle gradient color cue */
+}
+
+.image-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-grow: 1;
+}
+
+.content h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #333;
+}
+
+.content p {
+  margin: 0;
+  color: #666;
+  font-size: 0.95rem;
+  flex-grow: 1;
+}
+
+.delete-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  background: linear-gradient(90deg, #ffb347 0%, #b0e57c 100%);
+  border: none;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #333; /* Dark text for contrast against pastel gradient */
+  padding: 8px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.delete-btn:hover {
+  opacity: 0.85;
+}
+
+.delete-btn svg {
+  stroke: #333;
+}

@@ -1,0 +1,44 @@
+<div class="gallery-container">
+  <header class="gallery-header">
+    <h1>Galería Angular</h1>
+    <p>Añade y gestiona tus imágenes favoritas</p>
+  </header>
+
+  <section class="add-image-form">
+    <h2>Añadir Nueva Imagen</h2>
+    <div class="form-row">
+      <div class="input-group">
+        <label for="url">URL de Imagen</label>
+        <input type="text" id="url" [(ngModel)]="newImage.url" placeholder="https://ejemplo.com/imagen.jpg">
+      </div>
+      <div class="input-group">
+        <label for="title">Título</label>
+        <input type="text" id="title" [(ngModel)]="newImage.title" placeholder="Mi Imagen">
+      </div>
+      <div class="input-group">
+        <label for="desc">Descripción</label>
+        <input type="text" id="desc" [(ngModel)]="newImage.description" placeholder="Añade una corta descripción...">
+      </div>
+      <button class="add-btn" (click)="addImage()" [disabled]="!newImage.url || !newImage.title">
+        <!-- SVG Plus Icon -->
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        <span>Añadir Local</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="gallery-grid">
+    <app-image-card 
+      *ngFor="let img of images" 
+      [image]="img" 
+      (deleteEvent)="deleteImage($event)">
+    </app-image-card>
+
+    <div class="empty-state" *ngIf="images.length === 0">
+      <p>No hay imágenes en la galería. Añade una nueva.</p>
+    </div>
+  </section>
+</div>
