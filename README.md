@@ -1,59 +1,57 @@
-# GaleriaAngular
+# 🖼️ Galería de Imágenes en Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.4.
+![Angular](https://img.shields.io/badge/Angular-v21.2.4-dd0031?style=flat&logo=angular)
 
-## Development server
+Una moderna galería de imágenes construida en **Angular 21** con **Standalone Components**. Esta aplicación integra una estructura visual limpia, diseñada para cargar, administrar y visualizar imágenes en modo local (CRUD en memoria).
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## 🎨 Características de Diseño (Reglas UI)
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+El proyecto respeta un estilo **"Flat Design" estricto** y orgánico que define la identidad visual de la aplicación:
 
-## Code scaffolding
+*   **Paleta de Colores Pastel:**
+    *   Fondo Principal: `#faf7f2`
+    *   Fondo de Tarjetas / Secundario: `#fdfaf6`
+    *   Botones Complementarios: `#f1ebd9`
+*   **Geometría Recta:** No hay bordes redondeados (`border-radius: 0`) ni tampoco sombras (`box-shadow: none`).
+*   **Acentos y Degradados:** Uso exclusivo de un gradiente lineal de naranja a verde pastel (`linear-gradient(90deg, #ffb347 0%, #b0e57c 100%)`) para llamar la atención sobre elementos accionables (Botón Agregar/Eliminar) y detalles de borde superior.
+*   **Iconos:** Íconos minimalistas vectorizados en SVG puro incrustados en la vista, sin depender de librerías externas.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+---
 
-```bash
-ng generate component component-name
-```
+## 🏗️ Estructura del Aplicativo
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### Modelos (`src/app/models/`)
+*   **`Image`**: Interfaz TypeScript que define la estructura esencial de una imagen: `id`, `url`, `title` y opcionalmente `description`.
 
-```bash
-ng generate --help
-```
+### Componentes (`src/app/components/`)
+*   **`image-gallery`**: Componente padre que funge como orquestador. Maneja el arreglo en memoria de todas las imágenes. Conlleva un formulario responsivo gestionado con `FormsModule` (`[(ngModel)]`) que permite agregar nuevas entradas velozmente en modo ejecución.
+*   **`image-card`**: Un componente componente de visualización ("presentational") que renderiza la tarjeta independiente. Recibe los datos mediante un `@Input()` moderno y se comunica hacia "arriba" (eliminar recurso) empleando un `@Output() deleteEvent`.
+*   **`footer`**: Módulo enfocado únicamente en englobar información de la demostración, créditos y vínculos para anclar visualmente la parte inferior. Comparte el esquema visual global.
 
-## Building
+### Directorios Locales Especiales
+*   `public/Resources/`: Directorio preparado en las pautas modernas de Angular Builder para alojar material estático permanente de la aplicación, como la imagen `Sure Bro.webp`.
 
-To build the project run:
+---
 
-```bash
-ng build
-```
+## 🚀 Despliegue Local Rápido
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Para lanzar esta galería en tu máquina para propósitos de prueba de frontend, asegura haber instalado los módulos de nodo con `npm install` (de ser necesario) y luego ejecuta el servidor local de Ángular:
 
 ```bash
-ng e2e
+# Iniciar Servidor de Desarrollo
+npm start
+
+# O usando Angular CLI directamente:
+ng serve -o
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Abre tu navegador en `http://localhost:4200`. La recarga en vivo se encargará de actualizar los cambios inmediatamente que modifiques los archivos `.html`, `.css` o `.ts`.
 
-## Additional Resources
+---
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## 🛠️ Herramientas de Desarrollo y Testing
+Dado que el proyecto fue andamiado de base con Angular CLI:
+*   **Build de Producción:** Ejecuta `ng build` para exportar artefactos estáticos compilados en `dist/`.
+*   **Unit Testing:** Los pre-test vienen implementados, corren la suite de testeo por medio del runner vitest empleando `ng test`.
